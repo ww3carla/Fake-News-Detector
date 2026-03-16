@@ -23,14 +23,19 @@ public class DataLoader {
     public static List<NewsSample> loadSample(){
         List<NewsSample> samples = new ArrayList<>();
         try(var in = new InputStreamReader(
-                DataLoader.class.getResourceAsStream("/data/sample.csv"))){
+                DataLoader.class.getResourceAsStream("/data/WELFake_Dataset.csv"))){
 
-            CSVParser parser = new CSVParser(in, CSVFormat.DEFAULT.withFirstRecordAsHeader());
+            CSVParser parser = new CSVParser(in, CSVFormat.DEFAULT
+                    .withFirstRecordAsHeader()
+                    .withAllowMissingColumnNames(true)
+                    .withIgnoreHeaderCase(true)
+                    .withTrim());
             for(CSVRecord record : parser){
-                samples.add(new NewsSample(
-                        record.get("text"),
-                        record.get("label")
-                ));
+                String labelNum = record.get("label");
+                String label = labelNum.equals("0") ? "fake" : "real";
+
+                String fullText = record.get("title") + " " + record.get("text");
+                samples.add(new NewsSample(fullText, label));
             }
         }catch(Exception e){
             e.printStackTrace();
