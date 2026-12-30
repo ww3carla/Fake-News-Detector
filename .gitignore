@@ -36,3 +36,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Date (peste limita de 100 MB a GitHub) ###
+src/main/resources/data/WELFake_Dataset.csv
